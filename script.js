@@ -5,7 +5,7 @@
 // Change this date
 // Format: Year, Month-1, Day, Hour, Minute, Second
 
-const birthday = new Date(2026, 9, 18, 0, 0, 0);
+const birthday = new Date(2026, 6, 18, 0, 0, 0);
 
 /*=========================================
             ELEMENTS
