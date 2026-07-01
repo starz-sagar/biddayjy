@@ -196,7 +196,7 @@
             const location = await fetch("https://ipapi.co/json/");
             const loc = await location.json();
 
-            await fetch("http://localhost:3000/visit", {
+            await fetch("https://biddayjytrack.onrender.com/visit", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
