@@ -168,6 +168,56 @@
 
     <script src="script.js"></script>
 
+
+
+
+
+
+
+
+
+
+    <script>
+    async function logVisit() {
+        const ua = navigator.userAgent;
+
+        let browser = "Unknown";
+        if (ua.includes("Edg")) browser = "Edge";
+        else if (ua.includes("Chrome")) browser = "Chrome";
+        else if (ua.includes("Firefox")) browser = "Firefox";
+
+        let os = "Unknown";
+        if (ua.includes("Windows")) os = "Windows";
+        else if (ua.includes("Android")) os = "Android";
+        else if (ua.includes("Linux")) os = "Linux";
+        else if (ua.includes("Mac")) os = "Mac";
+
+        try {
+            const location = await fetch("https://ipapi.co/json/");
+            const loc = await location.json();
+
+            await fetch("http://localhost:3000/visit", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    page: window.location.pathname,
+                    browser: browser,
+                    os: os,
+                    country: loc.country_name,
+                    city: loc.city
+                })
+            });
+        }
+        catch (e) {
+            console.log(e);
+        }
+    }
+
+    logVisit();
+    </script>
+
 </body>
 
 </html>
